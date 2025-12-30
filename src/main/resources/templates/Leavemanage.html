@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Leave Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+</head>
+
+<body class="container mt-4">
+
+<h2 class="text-center mb-4">Leave List</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="/leave/add" class="btn btn-primary">Add Leave</a>
+</div>
+
+<table class="table  table-striped">
+    <thead class="table-dark text-center">
+        <tr>
+            <th>ID</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody class="text-center">
+        <tr th:each="l : ${leaves}">
+            <td th:text="${l.empid}"></td>
+            <td th:text="${l.startdate}"></td>
+            <td th:text="${l.enddate}"></td>
+            <td th:text="${l.reason}"></td>
+            <td th:text="${l.status}"></td>
+
+            <td>
+                <a th:href="@{/leave/edit/{id}(id=${l.empid})}" 
+                   class="btn btn-warning btn-sm">Edit</a>
+
+                <a th:href="@{/leave/delete/{id}(id=${l.empid})}" 
+                   class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+</body>
+</html>
